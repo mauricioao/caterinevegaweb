@@ -11,9 +11,8 @@ export const site = {
   tagline: 'Psicología clínica y psicoterapia',
   title: 'Caterine Vega | Psicóloga clínica en Lima y online',
   description:
-    'Psicóloga clínica en San Borja, Lima, y online. Psicoterapia para adultos: ansiedad, emociones intensas, pareja, depresión y duelo.',
+    'Psicóloga clínica en San Borja, Lima, y online. Psicoterapia para adultos: ansiedad, desregulación emocional, trauma, depresión y pareja.',
   license: '38986',
-  phone: { label: '(+51) 997 896 747', href: `tel:+${PHONE}` },
   instagram: { label: '@psicocaterine.vega', href: 'https://www.instagram.com/psicocaterine.vega/' },
 };
 
@@ -25,25 +24,28 @@ export const links = {
 export const nav = [
   { href: '#motivos', label: 'Qué atiendo' },
   { href: '#sobre-mi', label: 'Sobre mí' },
-  { href: '#modalidades', label: 'Modalidades' },
+  { href: '#modalidades', label: 'Servicios' },
   { href: '#opiniones', label: 'Opiniones' },
   { href: '#enfoque', label: 'Mi enfoque' },
   { href: '#preguntas', label: 'Preguntas' },
 ];
 
 export const hero = {
-  title: 'Comprenderte también es parte del cambio.',
-  text: 'Psicoterapia para personas adultas: ansiedad, emociones intensas, pareja, depresión y duelo. Un espacio para entender lo que te pasa y aprender nuevas formas de afrontarlo.',
+  title: 'Comprender nuestra historia no significa que estemos destinados a vivir siempre en ella.',
+  text: 'Psicoterapia para adultos. Un espacio para comprender, aceptar y construir cambios hacia una vida más amable y flexible.',
   cta: 'Escríbeme por WhatsApp',
-  reassurance: 'Yo misma manejo mi agenda. Para empezar, basta con un saludo.',
-  note: 'Atención virtual y presencial en San Borja, Lima',
+  note: 'Atención virtual y presencial. Escríbeme y te envío mi agenda.',
   imageAlt: 'Caterine Vega, psicóloga clínica, sentada en un sillón y sonriendo',
 };
 
+// The client's own wording, from here to `training`: do not simplify the clinical terms.
 export const about = {
   title: 'Hola, soy Caterine',
-  lead: 'Soy psicóloga clínica y psicoterapeuta. Me he especializado en ansiedad y en desregulación emocional: cuando las emociones se sienten muy intensas y difíciles de manejar.',
-  text: 'También acompaño temas de pareja, depresión y duelo. Trabajo con métodos respaldados por investigación y los adapto a tus necesidades y objetivos.',
+  lead: 'Soy psicóloga clínica y psicoterapeuta conductual-contextual, especializada en trastornos de ansiedad y desregulación emocional. También acompaño a personas que atraviesan experiencias traumáticas, depresión y dificultades en sus relaciones de pareja.',
+  text: [
+    'Mi práctica clínica integra terapias basadas en evidencia científica, adaptadas a las necesidades y objetivos de cada persona.',
+    'Creo en una psicoterapia que combina rigor clínico y calidez humana, y que promueve el cambio desde la flexibilidad y la compasión.',
+  ],
 };
 
 type Service = { title: string; topics: string[]; help?: { label: string; href: string } };
@@ -53,47 +55,44 @@ export const services: { title: string; text: string; items: Service[] } = {
   text: 'Atiendo a personas adultas en temas como:',
   items: [
     { title: 'Ansiedad', topics: ['Ansiedad generalizada', 'Ansiedad social', 'Fobias específicas'] },
+    { title: 'Desregulación Emocional', topics: ['Trastorno límite de la personalidad (TLP)', 'Trastorno de estrés post-traumático (TEPT)'] },
+    { title: 'Pareja y relaciones', topics: ['Infidelidad', 'Duelo y separación', 'Conflictos interpersonales'] },
     {
-      title: 'Emociones intensas',
-      topics: ['Trastorno límite de la personalidad (TLP)', 'Pensamientos suicidas'],
+      title: 'Depresión',
+      topics: ['Depresión y distimia', 'Duelo y duelo complejo', 'Riesgo suicida'],
       help: { label: 'Si estás en peligro ahora, busca ayuda inmediata', href: '#ayuda' },
     },
-    { title: 'Pareja y relaciones', topics: ['Infidelidad', 'Duelos', 'Conflictos con otras personas'] },
-    { title: 'Depresión y duelo', topics: ['Depresión', 'Duelo', 'Duelo complejo'] },
   ],
 };
 
-export const quote = 'Pedir ayuda también es una forma de comenzar a cuidarte.';
+export const quote = 'El cambio comienza cuando, aun sintiendo el malestar, elegimos dar un paso diferente.';
 
 export const approach = {
   title: 'Mi enfoque terapéutico',
-  text: 'Mi base es la psicoterapia conductual-contextual. Combino estos modelos según lo que necesites.',
+  text: 'Mi base es la psicoterapia conductual-contextual.',
   items: [
-    { name: 'Terapia de Aceptación y Compromiso (ACT)', text: 'Hacer espacio a lo que sientes y avanzar hacia lo que te importa.' },
     { name: 'Terapia Dialéctica Conductual (DBT)', text: 'Habilidades para manejar emociones intensas y momentos de crisis.' },
-    { name: 'Terapia Cognitiva Conductual (TCC)', text: 'Reconocer patrones de pensamiento y conducta, y practicar alternativas.' },
+    { name: 'Terapia de Aceptación y Compromiso (ACT)', text: 'Hacer espacio a lo que sientes y avanzar hacia lo que te importa.' },
     { name: 'Terapia Integral de Pareja (TIP)', text: 'Comprender los conflictos y trabajar la aceptación y el cambio en la relación.' },
+    { name: 'Protocolo Unificado (UP)', text: 'Enfoque transdiagnóstico que ayuda a responder mejor a las emociones y combatir la evitación.' },
   ],
 };
 
 export const training = {
   title: 'Formación',
-  imageAlt: 'Caterine Vega con toga y birrete de graduación',
-  items: [
-    { name: 'Maestría en Psicología Clínica y de la Salud', place: 'UNIFÉ, Perú' },
-    { name: 'Especialización en Trastornos de la Conducta Alimentaria', place: 'Somos Mente y Cuerpo, Argentina, 2026' },
-    { name: 'Trastorno de estrés postraumático', place: 'Entrenamiento en México' },
-    { name: 'Trastornos depresivos', place: 'Entrenamientos en Argentina y México' },
-    { name: 'Protocolo Unificado', place: 'Entrenamiento en España' },
+  text: [
+    'Soy psicóloga clínica y psicoterapeuta, realicé una Maestría en Psicología Clínica y de la Salud en la UNIFÉ.',
+    'A lo largo de mi trayectoria me he especializado en terapias basadas en evidencia en instituciones de Perú, España y México: me formé en Terapia Dialéctica Conductual (DBT) en el Centro Contexto DBT, en Terapia de Aceptación y Compromiso (ACT) en el Instituto Peruano de Psicología Contextual - Dirección Valiosa, en Terapia Racional Emotivo Conductual (TREC) y Terapia Cognitivo Conductual (TCC) en Psicotrec. Asimismo, me formé en Terapia Integral de Pareja en Terapias Contextuales de España y en Intercontex-Perú.',
+    'Cursé un Diplomado para la Intervención del Trastorno de Estrés Postraumático (TEPT) en el Centro de Psicología Contextual México. Además, tengo entrenamiento en modelos y protocolos como BATD, FAP y Protocolo Unificado. He realizado y sigo realizando diversos cursos de actualización para mejorar mi práctica clínica.',
   ],
 };
 
 export const modalities = {
-  title: 'Virtual o presencial',
+  title: 'Terapia individual',
   cta: 'Consulta los precios',
   items: [
-    { name: 'Virtual', text: 'Sesiones por Zoom o Meet.' },
-    { name: 'Presencial', text: 'Consultorio privado en San Borja, Lima, Perú.' },
+    { name: 'Modalidad Virtual', text: 'Sesiones por Zoom o Meet.' },
+    { name: 'Modalidad Presencial', text: 'Consultorio privado en San Borja, Lima, Perú.' },
   ],
 };
 
@@ -108,14 +107,14 @@ export const reviews = {
       date: 'abril de 2026',
     },
     {
-      quote: 'Emplea estrategias que están sustentadas por la evidencia verificable de sus resultados, lo que a mí en particular me dio mucha tranquilidad y era lo que venía buscando hace tiempo.',
-      author: 'M. A.',
-      date: 'septiembre de 2022',
-    },
-    {
       quote: 'Me sentí muy aliviada después de nuestra primera sesión. Agradezco el tiempo que dedicó para hacerme preguntas y para explicarme distintos puntos a trabajar.',
       author: 'V.',
       date: 'noviembre de 2023',
+    },
+    {
+      quote: 'Emplea estrategias que están sustentadas por la evidencia verificable de sus resultados, lo que a mí en particular me dio mucha tranquilidad y era lo que venía buscando hace tiempo.',
+      author: 'M. A.',
+      date: 'septiembre de 2022',
     },
   ],
 };
@@ -136,7 +135,7 @@ export const faq: { title: string; items: { q: string; a: string; link?: { label
 
 export const contact = {
   title: 'Conversemos',
-  text: 'Escríbeme para pedir una cita o resolver tus dudas. Mi número es',
+  text: 'Escríbeme para pedir una cita o resolver tus dudas.',
   urgent: {
     title: 'Si necesitas ayuda inmediata',
     before: 'Ni esta página ni este WhatsApp atienden emergencias. En Perú, llama gratis a la',

@@ -1,18 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import graduation from '../assets/graduacion.jpg';
 import { training } from '../data/site';
 ---
 
 <section class="band training" id="formacion">
   <div class="plane grain" aria-hidden="true"></div>
   <div class="wrap">
-    <figure class="photo">
-      <Image src={graduation} alt={training.imageAlt} widths={[480, 800]} sizes="(max-width: 700px) 90vw, 440px" />
-    </figure>
-    <div>
-      <h2>{training.title}</h2>
-      <ul>{training.items.map((item) => <li><strong>{item.name}</strong>{item.place}</li>)}</ul>
-    </div>
+    <h2>{training.title}</h2>
+    <div class="prose">{training.text.map((paragraph) => <p>{paragraph}</p>)}</div>
   </div>
 </section>

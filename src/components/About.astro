@@ -8,6 +8,6 @@ import { about } from '../data/site';
   <div class="wrap">
     <h2>{about.title}</h2>
     <p class="lead">{about.lead}</p>
-    <p>{about.text}</p>
+    {about.text.map((paragraph) => <p>{paragraph}</p>)}
   </div>
 </section>

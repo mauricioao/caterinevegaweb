@@ -13,7 +13,7 @@ import { hero, links } from '../data/site';
       <h1>{hero.title}</h1>
       <p>{hero.text}</p>
       <Button href={links.appointment}>{hero.cta}</Button>
-      <p class="where">{hero.reassurance}<br />{hero.note}</p>
+      <p class="where">{hero.note}</p>
     </div>
     <figure>
       <Image src={portrait} alt={hero.imageAlt} widths={[480, 760, 1100, 1377]} sizes="(max-width: 700px) 90vw, 560px" loading="eager" fetchpriority="high" />

@@ -19,16 +19,17 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 a[href^="tel:"]{white-space:nowrap}
 h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
-h1{font-size:clamp(38px,5.2vw,64px)}
+h1{font-size:clamp(31px,4.3vw,48px)}
 h2{font-size:clamp(31px,3.6vw,44px)}
 h3{font-size:21px;font-weight:600;line-height:1.3}
 :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
 .wrap{max-width:1160px;margin-inline:auto}
 .band{padding:var(--gap) var(--gutter)}
 .skip{position:absolute;left:-999px;background:var(--paper);padding:12px 18px;z-index:20}
 .skip:focus{left:12px;top:12px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;background:var(--primary);color:var(--on-primary);border:1.5px solid var(--primary);font-weight:600;text-decoration:none;transition:background-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;background:var(--primary);color:var(--on-primary);border:1.5px solid var(--primary);font-weight:600;text-decoration:none}
 .btn:hover{background:var(--primary-deep)}
 .btn svg{width:21px;height:21px;fill:currentColor;flex:none}
 .btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
@@ -37,11 +38,11 @@ h3{font-size:21px;font-weight:600;line-height:1.3}
 .btn.light:hover{background:var(--accent-soft);border-color:var(--accent-soft)}
 
 /* Depth: tonal planes, one hard offset block, paper-cut branches, grain on coloured planes only.
-   Never behind paragraphs, on buttons or over photos, and never animated. */
+   Never behind paragraphs, on buttons or over photos. Movement lives in motion.css. */
 .band{position:relative}
 .band>.wrap{position:relative}
-.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.plane{position:absolute;overflow:hidden;pointer-events:none}
+.deco{position:absolute;inset:0;overflow:clip;pointer-events:none}
+.plane{position:absolute;overflow:clip;pointer-events:none}
 .grain{background-image:var(--grain);background-size:220px}
 .branch{position:absolute;display:block;width:var(--w);aspect-ratio:400/640;overflow:visible}
 .leaf-a{fill:var(--leaf)}
@@ -76,7 +77,7 @@ h3{font-size:21px;font-weight:600;line-height:1.3}
 @media(min-width:961px){
   .hero{display:grid;align-items:center;min-height:min(calc(100svh - 71px),1120px);padding-block:40px 56px}
   .hero .wrap{width:100%;max-width:1240px;gap:clamp(40px,5vw,72px)}
-  .hero h1{font-size:clamp(46px,min(5vw,9.4svh),76px)}
+  .hero h1{font-size:clamp(34px,min(3.7vw,6.9svh),58px)}
   .hero p{font-size:clamp(18px,2.3svh,21px)}
   .hero .where{font-size:16px}
   .hero figure{justify-self:end;width:min(100% - 36px,(100svh - 210px)/1.15);min-width:320px;margin-right:36px}
@@ -117,14 +118,10 @@ h3{font-size:21px;font-weight:600;line-height:1.3}
 .terms div:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
 .terms dt{font-weight:600;font-size:19px}
 .training{padding-top:0}
-.training .plane{left:0;top:clamp(60px,8vw,110px);bottom:0;width:30%;background-color:var(--soft)}
-.training .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(44px,6vw,88px);align-items:center}
-.photo{position:relative;margin:0 0 var(--step) var(--step)}
-.photo::before{content:"";position:absolute;inset:var(--step) var(--step) calc(var(--step)*-1) calc(var(--step)*-1);background:var(--plane)}
-.photo img{position:relative;width:100%}
-.training li{margin-top:18px;padding-left:22px;position:relative}
-.training li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:1.5px;background:var(--clay)}
-.training strong{display:block;font-weight:600}
+.training .plane{left:0;top:0;bottom:var(--gap);width:34%;background-color:var(--soft)}
+.training .wrap{display:grid;grid-template-columns:1fr 1.9fr;gap:clamp(44px,8vw,110px);align-items:center}
+.prose{padding-block:clamp(28px,4vw,52px)}
+.prose p+p{margin-top:18px}
 
 /* Modalities: the two sheets cross into the next section */
 .modes{z-index:1;background-color:var(--plane);color:var(--on-plane);padding-bottom:0;--leaf:var(--plane-leaf);--leaf-2:var(--plane-leaf-2)}
@@ -152,8 +149,6 @@ h3{font-size:21px;font-weight:600;line-height:1.3}
 .faq details+details{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
 .faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;cursor:pointer;font-weight:600;font-size:18px;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:26px;font-weight:400;line-height:1}
-.faq details[open] summary::after{content:"\2212"}
 .faq details p{padding:0 40px 22px 0}
 
 /* Contact and footer */
@@ -198,7 +193,8 @@ h3{font-size:21px;font-weight:600;line-height:1.3}
   .quote{padding-block:150px}
   .quote .branch{--w:180px}
   .quote .branch:first-child{left:-50px;bottom:-150px}.quote .branch:last-child{right:-50px;top:-150px}
-  .training .plane{width:46%;top:50px;bottom:auto;height:350px}
+  .training .plane{width:72%;bottom:auto;height:110px}.training .wrap{gap:0}.training h2{line-height:110px}
+  .prose{padding-block:28px 0}
   .modes section{min-height:0;margin:0 var(--step) 0 0}.modes section:last-child{margin-bottom:-48px}
   .modes .branch{--w:260px;right:-130px;top:-190px;transform:rotate(-40deg)}
   .faq .wrap{padding-right:var(--step)}
@@ -208,4 +204,4 @@ h3{font-size:21px;font-weight:600;line-height:1.3}
   .float{display:flex;position:fixed;z-index:9;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;box-shadow:0 4px 18px #0f3d3d40;border-color:var(--ground)}
   .end{padding-bottom:104px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

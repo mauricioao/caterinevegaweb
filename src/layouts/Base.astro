@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
 import BranchDefs from '../components/BranchDefs.astro';
 import { palette, site } from '../data/site';
 
@@ -30,5 +31,8 @@ const image = Astro.site && new URL('/compartir.jpg', Astro.site).href;
     <a class="skip" href="#contenido">Ir al contenido</a>
     <BranchDefs />
     <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

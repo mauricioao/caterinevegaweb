@@ -1,8 +1,8 @@
 /* One palette is active at a time: change `palette` in src/data/site.ts. */
 :root,[data-palette=a]{ /* A: teal y durazno, refined */
   --ground:#fcf7ef; --ground-2:#f4e9db; --paper:#fffdf9;
-  --ink:#164e4e; --primary:#164e4e; --primary-deep:#0f3d3d; --on-primary:#fffdf9;
-  --plane:#164e4e; --on-plane:#fcf7ef; --plane-leaf:#1f5b5a; --plane-leaf-2:#286866;
+  --ink:#1f5c5b; --primary:#2a6b69; --primary-deep:#1c5351; --on-primary:#fffdf9;
+  --plane:#2a6b69; --on-plane:#fcf7ef; --plane-leaf:#357775; --plane-leaf-2:#3a7c7a;
   --accent:#e3a681; --accent-soft:#f1cfb8; --clay:#8f4c23;
   --soft:#dbe1ce; --soft-2:#cbd4bb; --soft-3:#bcc7aa;
   --sand-leaf:#efe2d1; --sand-leaf-2:#e9d8c3;

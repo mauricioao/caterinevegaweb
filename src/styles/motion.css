@@ -1,0 +1,49 @@
+/* Motion: short, soft, once. Everything sits behind the reduced-motion query, and nothing loops.
+   Content is only hidden by src/scripts/motion.ts, so the page is complete without JavaScript. */
+:root{
+  --ease-out:cubic-bezier(.22,.8,.28,1);    /* arrives: fast start, long settle */
+  --ease-both:cubic-bezier(.6,.05,.2,1);    /* opens and closes */
+  --fast:.24s; --medium:.42s; --slow:.85s;
+}
+
+/* The FAQ sign is two bars, so the vertical one can fold away */
+.faq summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.faq details[open] summary::after{content:"";background-size:100% 1.5px,1.5px 0}
+
+@media(prefers-reduced-motion:no-preference){
+  /* Interactions */
+  .btn{transition:background-color var(--fast) var(--ease-out),color var(--fast) var(--ease-out),border-color var(--fast) var(--ease-out),scale var(--fast) var(--ease-out)}
+  .btn:active{scale:.975}
+  .btn svg{transition:rotate var(--medium) var(--ease-out)}
+  .btn:hover svg{rotate:-10deg}
+  .links a,.links a:hover{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size var(--medium) var(--ease-out)}
+  .links a:hover,.links a:focus-visible{background-size:100% 2px}
+  .faq summary::after{transition:background-size var(--medium) var(--ease-both)}
+  .menu[open] nav{animation:drop var(--fast) var(--ease-out)}
+
+  /* Browsers without these two features open the answer at once */
+  @supports(interpolate-size:allow-keywords){
+    .faq details{interpolate-size:allow-keywords}
+    .faq details::details-content{height:0;opacity:0;overflow:clip;transition:height var(--medium) var(--ease-both),opacity var(--medium) var(--ease-out),content-visibility var(--medium) allow-discrete}
+    .faq details[open]::details-content{height:auto;opacity:1}
+  }
+
+  /* First screen: text and photo are there from the start, only the paper block slides out */
+  .hero figure::before{animation:unfold var(--slow) .15s var(--ease-out) backwards}
+
+  /* Reveal on scroll. `translate` is used because some of these elements already have a transform */
+  .reveal{transition:opacity var(--slow) var(--ease-out),translate var(--slow) var(--ease-out),box-shadow var(--slow) .15s var(--ease-out);transition-delay:calc(var(--order,0)*90ms)}
+  .reveal.waiting{opacity:0;translate:0 26px;box-shadow:0 0 0 var(--accent-soft)}
+  .quote .sprig path{stroke-dasharray:60;transition:stroke-dashoffset 1.6s .2s var(--ease-both)}
+  .quote .waiting .sprig path{stroke-dashoffset:60}
+
+  /* The paper branches move slightly slower than the page */
+  @supports(animation-timeline:view()){
+    .branch{animation:drift linear both;animation-timeline:view()}
+  }
+}
+@media print{.reveal.waiting{opacity:1;translate:none}}
+
+@keyframes drop{from{opacity:0;translate:0 -8px}}
+@keyframes unfold{from{translate:var(--step) calc(var(--step)*-1)}}
+@keyframes drift{from{translate:0 -28px}to{translate:0 28px}}
