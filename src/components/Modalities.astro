@@ -1,9 +1,11 @@
 ---
+import Branch from './Branch.astro';
 import Button from './Button.astro';
 import { links, modalities } from '../data/site';
 ---
 
-<section class="band modes" id="modalidades">
+<section class="band modes grain" id="modalidades">
+  <div class="deco" aria-hidden="true"><Branch /></div>
   <div class="wrap">
     <div>
       <h2>{modalities.title}</h2>

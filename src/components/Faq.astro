@@ -1,15 +1,19 @@
 ---
+import Branch from './Branch.astro';
 import { faq } from '../data/site';
 ---
 
 <section class="band faq" id="preguntas">
+  <div class="deco" aria-hidden="true"><Branch /></div>
   <div class="wrap">
     <h2>{faq.title}</h2>
+    <div class="sheet">
     {faq.items.map((item) => (
       <details>
         <summary>{item.q}</summary>
         <p>{item.a}{item.link && <>{' '}<a href={item.link.href} target="_blank" rel="noopener">{item.link.label}</a>.</>}</p>
       </details>
     ))}
+    </div>
   </div>
 </section>

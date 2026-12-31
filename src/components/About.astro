@@ -1,8 +1,10 @@
 ---
+import Branch from './Branch.astro';
 import { about } from '../data/site';
 ---
 
 <section class="band about" id="sobre-mi">
+  <div class="deco" aria-hidden="true"><Branch /></div>
   <div class="wrap">
     <h2>{about.title}</h2>
     <p class="lead">{about.lead}</p>

@@ -1,0 +1,25 @@
+/* One palette is active at a time: change `palette` in src/data/site.ts. */
+:root,[data-palette=a]{ /* A: teal y durazno, refined */
+  --ground:#fcf7ef; --ground-2:#f4e9db; --paper:#fffdf9;
+  --ink:#164e4e; --primary:#164e4e; --primary-deep:#0f3d3d; --on-primary:#fffdf9;
+  --plane:#164e4e; --on-plane:#fcf7ef; --plane-leaf:#1f5b5a; --plane-leaf-2:#286866;
+  --accent:#e3a681; --accent-soft:#f1cfb8; --clay:#8f4c23;
+  --soft:#dbe1ce; --soft-2:#cbd4bb; --soft-3:#bcc7aa;
+  --sand-leaf:#efe2d1; --sand-leaf-2:#e9d8c3;
+}
+[data-palette=b]{ /* B: olivo y lino, from the client's mockup */
+  --ground:#fbf6f0; --ground-2:#f1e5da; --paper:#fffdfa;
+  --ink:#35271f; --primary:#53502f; --primary-deep:#403e24; --on-primary:#fffdfa;
+  --plane:#53502f; --on-plane:#fbf6f0; --plane-leaf:#5f5c39; --plane-leaf-2:#6b6844;
+  --accent:#d3a184; --accent-soft:#e8cbb8; --clay:#86492b;
+  --soft:#e2dfca; --soft-2:#d4d1b7; --soft-3:#c6c3a5;
+  --sand-leaf:#efe3d7; --sand-leaf-2:#e7d7c8;
+}
+[data-palette=c]{ /* C: bruma, Gigi's dusty blue and green; no dark masses except the footer */
+  --ground:#faf8f3; --ground-2:#ece9df; --paper:#fffefb;
+  --ink:#24424d; --primary:#24424d; --primary-deep:#1a323b; --on-primary:#fffefb;
+  --plane:#a9bcbd; --on-plane:#1a323b; --plane-leaf:#9bb0b2; --plane-leaf-2:#8da4a7;
+  --accent:#dba283; --accent-soft:#efd2c0; --clay:#8a4a2c;
+  --soft:#dcdfc6; --soft-2:#cdd2b2; --soft-3:#bec49f;
+  --sand-leaf:#ece9de; --sand-leaf-2:#e1ddcf;
+}

@@ -3,6 +3,9 @@
 const PHONE = '51997896747';
 const whatsapp = (message: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
 
+// 'a' teal and peach, 'b' olive and linen, 'c' mist. Colors in src/styles/palettes.css.
+export const palette: 'a' | 'b' | 'c' = 'a';
+
 export const site = {
   name: 'Caterine Vega',
   tagline: 'Psicología clínica y psicoterapia',
