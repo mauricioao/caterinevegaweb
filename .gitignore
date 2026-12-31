@@ -6,3 +6,7 @@ dist/
 
 # Working material, never published.
 doc/
+
+# Local agent tooling
+.atl/
+.codegraph/
