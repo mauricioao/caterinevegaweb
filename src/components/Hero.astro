@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/caterine.jpg';
+import Button from './Button.astro';
+import { hero, links } from '../data/site';
+---
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>{hero.title}</h1>
+      <p>{hero.text}</p>
+      <Button href={links.appointment}>{hero.cta}</Button>
+      <p class="where">{hero.reassurance}<br />{hero.note}</p>
+    </div>
+    <figure>
+      <Image src={portrait} alt={hero.imageAlt} widths={[480, 760, 1100]} sizes="(max-width: 700px) 90vw, 540px" loading="eager" fetchpriority="high" />
+    </figure>
+  </div>
+</section>

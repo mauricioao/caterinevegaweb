@@ -1,0 +1,22 @@
+---
+import Button from './Button.astro';
+import { contact, hero, links, site } from '../data/site';
+const { urgent } = contact;
+---
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>{contact.title}</h2>
+      <p>{contact.text} <a href={site.phone.href}>{site.phone.label}</a>.</p>
+      <div class="actions">
+        <Button href={links.appointment}>{hero.cta}</Button>
+        <Button href={site.instagram.href} variant="line" icon={false}>Instagram</Button>
+      </div>
+    </div>
+    <aside class="urgent" id="ayuda">
+      <h3>{urgent.title}</h3>
+      <p>{urgent.before} <a href={urgent.line.href}>{urgent.line.label}</a>{urgent.after}</p>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import Button from './Button.astro';
+import { links, modalities } from '../data/site';
+---
+
+<section class="band modes" id="modalidades">
+  <div class="wrap">
+    <div>
+      <h2>{modalities.title}</h2>
+      <Button href={links.prices} variant="light">{modalities.cta}</Button>
+    </div>
+    {modalities.items.map((item) => <section><h3>{item.name}</h3><p>{item.text}</p></section>)}
+  </div>
+</section>

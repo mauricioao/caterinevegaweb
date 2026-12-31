@@ -1,0 +1,12 @@
+---
+import { approach } from '../data/site';
+---
+
+<section class="band approach" id="enfoque">
+  <div class="wrap">
+    <div><h2>{approach.title}</h2><p>{approach.text}</p></div>
+    <dl class="terms">
+      {approach.items.map((item) => <div><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+    </dl>
+  </div>
+</section>

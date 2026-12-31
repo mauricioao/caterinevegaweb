@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Modalities from '../components/Modalities.astro';
+import Reviews from '../components/Reviews.astro';
+import Approach from '../components/Approach.astro';
+import Training from '../components/Training.astro';
+import Faq from '../components/Faq.astro';
+import Quote from '../components/Quote.astro';
+import Contact from '../components/Contact.astro';
+import { hero, links } from '../data/site';
+---
+
+<Base>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Services />
+    <About />
+    <Modalities />
+    <Reviews />
+    <Approach />
+    <Training />
+    <Faq />
+    <Quote />
+    <Contact />
+  </main>
+  <Footer />
+  <Button href={links.appointment} variant="float">{hero.cta}</Button>
+</Base>

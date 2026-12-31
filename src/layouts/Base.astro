@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+// Social previews need absolute URLs, so they are only emitted when the site address is known.
+const url = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const image = Astro.site && new URL('/compartir.jpg', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    {url && <link rel="canonical" href={url} />}
+    {url && <meta property="og:url" content={url} />}
+    {image && <meta property="og:image" content={image} />}
+    <meta name="theme-color" content="#fdfaf5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <slot />
+  </body>
+</html>
