@@ -37,7 +37,7 @@ export const hero = {
   cta: 'Escríbeme por WhatsApp',
   reassurance: 'Yo misma manejo mi agenda. Para empezar, basta con un saludo.',
   note: 'Atención virtual y presencial en San Borja, Lima',
-  imageAlt: 'Caterine Vega, psicóloga clínica, sonriendo',
+  imageAlt: 'Caterine Vega, psicóloga clínica, sentada en un sillón y sonriendo',
 };
 
 export const about = {
@@ -78,7 +78,7 @@ export const approach = {
 
 export const training = {
   title: 'Formación',
-  imageAlt: 'Caterine Vega con toga y birrete en su graduación en la UNIFÉ',
+  imageAlt: 'Caterine Vega con toga y birrete de graduación',
   items: [
     { name: 'Maestría en Psicología Clínica y de la Salud', place: 'UNIFÉ, Perú' },
     { name: 'Especialización en Trastornos de la Conducta Alimentaria', place: 'Somos Mente y Cuerpo, Argentina, 2026' },
