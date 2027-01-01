@@ -1,6 +1,6 @@
 ---
 import Brand from './Brand.astro';
-import { links, site } from '../data/site';
+import { site } from '../data/site';
 ---
 
 <footer class="end">
@@ -9,7 +9,6 @@ import { links, site } from '../data/site';
     <p>Psicóloga colegiada<br />N.º de colegiatura {site.license}</p>
     <p>Virtual y presencial<br />San Borja, Lima, Perú</p>
     <ul>
-      <li><a href={links.appointment} target="_blank" rel="noopener">WhatsApp</a></li>
       <li><a href={site.instagram.href} target="_blank" rel="noopener">{site.instagram.label}</a></li>
     </ul>
   </div>

@@ -33,7 +33,7 @@
 
   /* Reveal on scroll. `translate` is used because some of these elements already have a transform */
   .reveal{transition:opacity var(--slow) var(--ease-out),translate var(--slow) var(--ease-out),box-shadow var(--slow) .15s var(--ease-out);transition-delay:calc(var(--order,0)*90ms)}
-  .reveal.waiting{opacity:0;translate:0 26px;box-shadow:0 0 0 var(--accent-soft)}
+  .reveal.waiting{opacity:0;translate:0 26px;box-shadow:0 0 0 transparent,0 0 0 var(--block)}
   .quote .sprig path{stroke-dasharray:60;transition:stroke-dashoffset 1.6s .2s var(--ease-both)}
   .quote .waiting .sprig path{stroke-dashoffset:60}
 

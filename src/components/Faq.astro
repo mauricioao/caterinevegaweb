@@ -3,11 +3,11 @@ import Branch from './Branch.astro';
 import { faq } from '../data/site';
 ---
 
-<section class="band faq" id="preguntas">
+<section class="band faq grain-soft" id="preguntas">
   <div class="deco" aria-hidden="true"><Branch /></div>
   <div class="wrap">
     <h2>{faq.title}</h2>
-    <div class="sheet">
+    <div class="sheet paper">
     {faq.items.map((item) => (
       <details>
         <summary>{item.q}</summary>

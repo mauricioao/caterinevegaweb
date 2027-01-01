@@ -2,12 +2,12 @@
 import { reviews } from '../data/site';
 ---
 
-<section class="band reviews" id="opiniones">
+<section class="band reviews grain-soft" id="opiniones">
   <div class="wrap">
     <header><h2>{reviews.title}</h2><p>{reviews.text}</p></header>
     <ul>
       {reviews.items.map((item) => (
-        <li><blockquote>“{item.quote}”</blockquote><footer>{item.author}, {item.date}</footer></li>
+        <li class="paper"><blockquote>{item.quote}</blockquote><footer>{item.author}, {item.date}</footer></li>
       ))}
     </ul>
   </div>

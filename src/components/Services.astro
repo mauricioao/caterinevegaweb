@@ -2,11 +2,11 @@
 import { services } from '../data/site';
 ---
 
-<section class="band help" id="motivos">
+<section class="band help grain-soft" id="motivos">
   <div class="wrap">
     <header><h2>{services.title}</h2><p>{services.text}</p></header>
     {services.items.map((item) => (
-      <article class="card">
+      <article class="card paper">
         <h3>{item.title}</h3>
         <ul>{item.topics.map((topic) => <li>{topic}</li>)}</ul>
         {item.help && <p class="card-help"><a href={item.help.href}>{item.help.label}</a></p>}

@@ -11,6 +11,6 @@ import { links, modalities } from '../data/site';
       <h2>{modalities.title}</h2>
       <Button href={links.prices} variant="light">{modalities.cta}</Button>
     </div>
-    {modalities.items.map((item) => <section><h3>{item.name}</h3><p>{item.text}</p></section>)}
+    {modalities.items.map((item) => <section class="paper"><h3>{item.name}</h3><p>{item.text}</p></section>)}
   </div>
 </section>

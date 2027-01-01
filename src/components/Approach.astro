@@ -1,11 +1,13 @@
 ---
+import Branch from './Branch.astro';
 import { approach } from '../data/site';
 ---
 
-<section class="band approach" id="enfoque">
+<section class="band approach grain" id="enfoque">
+  <div class="deco" aria-hidden="true"><Branch /></div>
   <div class="wrap">
     <div><h2>{approach.title}</h2><p>{approach.text}</p></div>
-    <dl class="terms">
+    <dl class="terms paper">
       {approach.items.map((item) => <div><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
     </dl>
   </div>

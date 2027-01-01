@@ -1,6 +1,6 @@
 const REVEALED = [
   '.help header', '.card', '.about .wrap', '.modes .wrap > *', '.reviews header', '.reviews li',
-  '.approach .wrap > div', '.terms div', '.training .wrap > *', '.faq h2', '.faq .sheet',
+  '.approach .wrap > *', '.training .wrap > *', '.faq h2', '.faq .sheet',
   '.quote .wrap', '.contact .wrap > *',
 ].join(',');
 

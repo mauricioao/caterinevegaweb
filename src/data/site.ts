@@ -123,7 +123,7 @@ export const faq: { title: string; items: { q: string; a: string; link?: { label
   title: 'Preguntas frecuentes',
   items: [
     { q: '¿Cómo solicito una cita?', a: 'Escríbeme por WhatsApp. Yo misma manejo mi agenda y coordinamos el día, la hora y la modalidad. No necesitas contar todo en el primer mensaje.' },
-    { q: '¿Tengo que saber qué me pasa para escribirte?', a: 'No. Puedes escribirme aunque todavía no sepas cómo explicarlo.' },
+    { q: '¿Tengo que conocer mi diagnóstico para sacar una cita contigo?', a: 'No. Puedes escribirme aunque no tengas un diagnóstico o todavía no sepas cómo explicar lo que te pasa.' },
     { q: '¿Dónde queda el consultorio?', a: 'En San Borja, Lima. Te comparto la dirección exacta por WhatsApp al coordinar tu cita presencial.' },
     {
       q: '¿Cuánto cuesta la consulta?',

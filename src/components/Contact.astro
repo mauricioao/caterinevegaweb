@@ -4,7 +4,7 @@ import { contact, hero, links, site } from '../data/site';
 const { urgent } = contact;
 ---
 
-<section class="band contact" id="contacto">
+<section class="band contact grain-soft" id="contacto">
   <div class="wrap">
     <div>
       <h2>{contact.title}</h2>
@@ -14,7 +14,7 @@ const { urgent } = contact;
         <Button href={site.instagram.href} variant="line" icon={false}>Instagram</Button>
       </div>
     </div>
-    <aside class="urgent" id="ayuda">
+    <aside class="urgent paper" id="ayuda">
       <h3>{urgent.title}</h3>
       <p>{urgent.before} <a href={urgent.line.href}>{urgent.line.label}</a>{urgent.after}</p>
     </aside>
