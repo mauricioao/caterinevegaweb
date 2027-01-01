@@ -68,22 +68,24 @@ main{position:relative;z-index:1} /* above the footer, so the last sheet crosses
 .grain{background-image:var(--grain);background-size:220px}
 .grain-soft{background-image:var(--grain-soft);background-size:220px}
 .paper{background:var(--paper);color:var(--ink);box-shadow:var(--lift),var(--step) var(--step) 0 var(--block)}
-/* Branches: --x is how far from the page edge the stem meets the line, --above the share of the branch over it.
-   Both halves share every value and hang from the same line, so they match at any screen size. */
-.branch{--above:.6;--line:0px;position:absolute;display:block;width:var(--w);aspect-ratio:400/640;overflow:visible;top:calc(var(--line) - var(--w)*1.6*var(--above));transform-origin:50% calc(var(--above)*100%);transform:rotate(var(--turn));filter:drop-shadow(0 5px 4px color-mix(in srgb,var(--primary-deep) 16%,transparent))}
+/* Branches grow from outside the page: the base of the stem is always past the side edge and only the tip comes in.
+   --drop is how far the base is below the line between two bands (negative: above it), --turn where the tip points.
+   Both halves share every value and hang from the same line, so they match at any screen size.
+   Keep the tip inside the two bands it joins: a third one would cut it. */
+.branch{--line:0px;--out:-12px;position:absolute;display:block;width:var(--w);aspect-ratio:400/640;overflow:visible;top:calc(var(--line) + var(--w)*(var(--drop) - 1.6));transform-origin:50% 100%;transform:rotate(var(--turn));filter:drop-shadow(0 5px 4px color-mix(in srgb,var(--primary-deep) 16%,transparent))}
 .at-bottom{--line:100%}
-.seam-help,.seam-about,.seam-reviews,.seam-training,.seam-quote,.seam-end,.seam-photo{right:calc(var(--x) - var(--w)/2)}
-.seam-modes,.seam-approach,.seam-faq,.seam-contact{left:calc(var(--x) - var(--w)/2)}
-.seam-help{--w:clamp(430px,27vw,560px);--x:clamp(40px,7vw,150px);--above:.74;--turn:14deg}
-.seam-about{--w:clamp(300px,23vw,430px);--x:clamp(10px,4vw,110px);--above:.42;--turn:204deg}
-.seam-modes{--w:clamp(300px,23vw,430px);--x:clamp(0px,2.6vw,90px);--above:.68;--turn:18deg}
-.seam-reviews{--w:clamp(340px,26vw,470px);--x:clamp(40px,9vw,210px);--above:.62;--turn:-32deg}
-.seam-approach{--w:clamp(300px,23vw,430px);--x:clamp(10px,4vw,110px);--above:.5;--turn:160deg}
-.seam-training{--w:clamp(320px,26vw,460px);--x:clamp(60px,10vw,240px);--above:.5;--turn:-24deg}
-.seam-faq{--w:clamp(320px,26vw,460px);--x:clamp(60px,9vw,220px);--above:.58;--turn:20deg}
-.seam-quote{--w:clamp(300px,25vw,450px);--x:clamp(30px,7vw,170px);--above:.45;--turn:204deg}
-.seam-contact{--w:clamp(300px,25vw,450px);--x:clamp(0px,4vw,120px);--above:.74;--turn:24deg}
-.seam-end{--w:clamp(280px,22vw,400px);--x:clamp(10px,3vw,110px);--above:.7;--turn:-14deg}
+.seam-help,.seam-about,.seam-reviews,.seam-training,.seam-quote,.seam-end,.seam-photo{right:calc(var(--out) - var(--w)/2)}
+.seam-modes,.seam-approach,.seam-faq,.seam-contact{left:calc(var(--out) - var(--w)/2)}
+.seam-help{--w:clamp(430px,27vw,560px);--drop:.26;--turn:-25deg}
+.seam-about{--w:clamp(300px,23vw,430px);--drop:-.68;--turn:203deg}
+.seam-modes{--w:clamp(300px,23vw,430px);--drop:.28;--turn:16deg}
+.seam-reviews{--w:clamp(300px,23vw,390px);--drop:.36;--turn:-54deg}
+.seam-approach{--w:clamp(300px,23vw,430px);--drop:-.24;--turn:122deg}
+.seam-training{--w:clamp(320px,18.5vw,470px);--drop:.5;--turn:-50deg}
+.seam-faq{--w:clamp(320px,18.5vw,470px);--drop:.55;--turn:30deg}
+.seam-quote{--w:clamp(300px,25vw,450px);--drop:-.6;--turn:205deg}
+.seam-contact{--w:clamp(300px,25vw,450px);--drop:.28;--turn:26deg}
+.seam-end{--w:clamp(280px,22vw,400px);--drop:.3;--turn:-48deg}
 .leaf-a{fill:var(--leaf)}
 .leaf-b{fill:var(--leaf-2)}
 .stem{fill:none;stroke:var(--leaf-2);stroke-width:5;stroke-linecap:round}
@@ -220,7 +222,7 @@ main{position:relative;z-index:1} /* above the footer, so the last sheet crosses
 .float svg{position:relative;width:38px;height:38px}
 @media(max-width:1320px){.end{padding-bottom:calc(108px + var(--badge))}}
 
-@media(max-width:1180px){.seam-modes{--w:220px;--x:0px;--turn:4deg}} /* beside a wide text column */
+@media(max-width:1180px){.seam-about{--w:230px;--drop:-.8}.seam-modes{--w:200px;--turn:6deg}} /* beside a wide text column */
 @media(max-width:1120px){
   .links{display:none}
   .menu{display:block;position:relative}
@@ -231,8 +233,8 @@ main{position:relative;z-index:1} /* above the footer, so the last sheet crosses
   .top .wrap{gap:16px}
 }
 @media(max-width:960px){
-  .seam-modes{--above:.36}
-  .seam-contact{--above:.55}
+  .seam-modes{--w:160px;--drop:.65;--turn:-58deg;left:auto;right:calc(var(--out) - var(--w)/2)}
+  .seam-contact{--w:200px}
   .modes .wrap{grid-template-columns:1fr 1fr}
   .modes .wrap>div{grid-column:1/-1;padding-bottom:12px}
   .reviews ul{grid-template-columns:1fr;padding:0 var(--step) 0 0}.reviews li:nth-child(2){transform:none}
@@ -245,16 +247,22 @@ main{position:relative;z-index:1} /* above the footer, so the last sheet crosses
   .hero .words{display:contents}.hero .wrap{gap:0}.hero .words>:nth-child(n+3){order:1}
   .card:nth-of-type(even){transform:none}
   .hero{padding-top:24px;padding-bottom:40px}.hero>.plane{display:none}.hero img{aspect-ratio:1/.86}.hero p{margin:14px 0 18px}.hero .where{margin:16px 0 0;padding-right:80px}
-  .hero figure{margin:48px 40px 30px 0;isolation:isolate}
+  .hero figure{margin:48px 40px 42px 0;isolation:isolate}
   .backdrop{display:block;position:absolute;z-index:-1;top:-24px;bottom:-6px;right:calc(-40px - var(--gutter));width:62vw}
   .backdrop .plane{inset:0;width:auto;height:auto}.backdrop .plane .at-bottom{--line:100%}
-  .branch{--w:210px}
-  .seam-help{--above:.55}
-  .seam-about{--w:180px;--above:.5}
-  .seam-modes{--w:170px;--x:34px;--above:.23;--turn:-14deg;left:auto;right:calc(var(--x) - var(--w)/2)}
-  .seam-approach{--w:160px;--above:.74}
-  .seam-contact{--w:180px;--above:.7}
-  .seam-photo{--x:14px;--above:.78;--turn:12deg}
+  /* Sheets cover most of the width, so the tips point to the open space after them */
+  .branch{--w:210px;--drift:8px}
+  .seam-photo{--w:185px;--drop:.53;--turn:-14deg}
+  .seam-help{--w:160px;--drop:.4;--turn:-22deg}
+  .seam-about{--w:160px;--drop:-.88}
+  .seam-modes{--w:130px}
+  .seam-reviews{--w:150px;--drop:-.68;--turn:212deg}
+  .seam-approach{--w:140px;--drop:-.55;--turn:132deg}
+  .seam-training{--w:170px;--drop:-.55;--turn:212deg}
+  .seam-faq{--w:140px;--drop:-.55;--turn:132deg}
+  .seam-quote{--drop:-.35;--turn:215deg}
+  .seam-contact{--w:180px;--drop:.3;--turn:30deg}
+  .seam-end{--w:160px;--drop:-.65;--turn:200deg}
   .help .wrap{gap:34px}.about{padding-top:calc(var(--gap) + var(--cross))}.help header{margin-bottom:0}.card{margin-right:var(--step)}
   .quote{padding-block:calc(var(--cross) + 215px)}
   .approach .wrap>div{order:0;padding:0}.terms,.urgent{margin-right:var(--step)}
@@ -269,4 +277,6 @@ main{position:relative;z-index:1} /* above the footer, so the last sheet crosses
   @media(scripting:enabled){.float:not(.past){visibility:hidden;opacity:0}}
   .float svg{width:34px;height:34px}
 }
+@media(max-width:374px){.seam-modes{--w:96px}}
+@media(max-width:350px){.seam-photo{--w:145px}.seam-modes{--w:72px}.seam-reviews,.seam-training,.seam-end{--w:110px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

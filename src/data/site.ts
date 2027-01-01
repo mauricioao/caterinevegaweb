@@ -31,7 +31,7 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: 'Psicóloga clínica en San Borja, Lima\u00a0-\u00a0Perú',
+  eyebrow: 'Psicóloga clínica en San Borja, Lima\u00a0-\u2060\u00a0Perú',
   title: 'Comprender nuestra historia no significa que estemos destinados a vivir siempre en ella.',
   text: 'Psicoterapia para adultos. Un espacio para comprender, aceptar y construir cambios hacia una vida más amable y flexible.',
   cta: 'Escríbeme por WhatsApp',
