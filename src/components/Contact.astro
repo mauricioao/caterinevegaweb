@@ -1,6 +1,6 @@
 ---
 import Button from './Button.astro';
-import { contact, hero, links, site } from '../data/site';
+import { contact, links, site } from '../data/site';
 const { urgent } = contact;
 ---
 
@@ -10,8 +10,8 @@ const { urgent } = contact;
       <h2>{contact.title}</h2>
       <p>{contact.text}</p>
       <div class="actions">
-        <Button href={links.appointment}>{hero.cta}</Button>
-        <Button href={site.instagram.href} variant="line" icon={false}>Instagram</Button>
+        <Button href={links.appointment}>WhatsApp</Button>
+        <Button href={site.instagram.href} variant="line" icon="instagram">Instagram</Button>
       </div>
     </div>
     <aside class="urgent paper" id="ayuda">

@@ -7,13 +7,28 @@ import { faq } from '../data/site';
   <div class="deco" aria-hidden="true"><Branch /></div>
   <div class="wrap">
     <h2>{faq.title}</h2>
-    <div class="sheet paper">
+    <div class="holder"><div class="sheet paper">
     {faq.items.map((item) => (
-      <details>
+      <details name="faq">
         <summary>{item.q}</summary>
         <p>{item.a}{item.link && <>{' '}<a href={item.link.href} target="_blank" rel="noopener">{item.link.label}</a>.</>}</p>
       </details>
     ))}
-    </div>
+    </div></div>
   </div>
 </section>
+
+<script>
+  // An open answer grows over the next band instead of pushing the page: the holder keeps the closed height.
+  // It relies on `name` leaving only one answer open, so older browsers keep the normal behaviour.
+  const holder = document.querySelector<HTMLElement>('.faq .holder');
+  const sheet = holder?.querySelector<HTMLElement>('.sheet');
+  if (holder && sheet && 'name' in HTMLDetailsElement.prototype) {
+    const items = [...sheet.querySelectorAll('details')].map((item) => ({ item, summary: item.querySelector('summary')! }));
+    const observer = new ResizeObserver(() => {
+      const open = items.reduce((sum, { item, summary }) => sum + item.clientHeight - summary.offsetHeight, 0);
+      holder.style.height = `${sheet.offsetHeight - open}px`;
+    });
+    for (const { summary } of items) observer.observe(summary);
+  }
+</script>

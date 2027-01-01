@@ -16,6 +16,9 @@
   .btn:active{scale:.975}
   .btn svg{transition:rotate var(--medium) var(--ease-out)}
   .btn:hover svg{rotate:-10deg}
+  .float{transition:opacity var(--medium) var(--ease-out),visibility var(--medium),scale var(--fast) var(--ease-out)}
+  .float::before{transition:rotate var(--slow) var(--ease-out),scale var(--medium) var(--ease-out)}
+  .float:hover::before{rotate:14deg;scale:1.06}
   .links a,.links a:hover{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size var(--medium) var(--ease-out)}
   .links a:hover,.links a:focus-visible{background-size:100% 2px}
   .faq summary::after{transition:background-size var(--medium) var(--ease-both)}

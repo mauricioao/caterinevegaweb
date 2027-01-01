@@ -74,6 +74,13 @@ document.addEventListener('click', (event) => {
   glideTo(target);
 });
 
+/** On phones the floating button waits until the one in the hero leaves the screen (`away` only acts there). */
+const float = document.querySelector('.float');
+const heroButton = document.querySelector('.hero .btn');
+if (float && heroButton) {
+  new IntersectionObserver(([entry]) => float.classList.toggle('away', entry.isIntersecting)).observe(heroButton);
+}
+
 if (!calm.matches) revealOnScroll();
 
 export {};
