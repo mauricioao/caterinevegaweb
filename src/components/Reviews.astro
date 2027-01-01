@@ -1,8 +1,10 @@
 ---
+import Branch from './Branch.astro';
 import { reviews } from '../data/site';
 ---
 
 <section class="band reviews grain-soft" id="opiniones">
+  <div class="deco" aria-hidden="true"><Branch seam="reviews" edge="top" /><Branch seam="approach" edge="bottom" /></div>
   <div class="wrap">
     <header><h2>{reviews.title}</h2><p>{reviews.text}</p></header>
     <ul>

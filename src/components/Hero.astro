@@ -7,9 +7,10 @@ import { hero, links } from '../data/site';
 ---
 
 <section class="hero" id="inicio">
-  <div class="plane grain" aria-hidden="true"><Branch /></div>
+  <div class="deco" aria-hidden="true"><Branch seam="help" edge="bottom" /></div>
+  <div class="plane grain" aria-hidden="true"><Branch seam="help" edge="bottom" /></div>
   <div class="wrap">
-    <div>
+    <div class="words">
       <p class="eyebrow">{hero.eyebrow}</p>
       <h1>{hero.title}</h1>
       <p>{hero.text}</p>
@@ -17,6 +18,11 @@ import { hero, links } from '../data/site';
       <p class="where">{hero.note}</p>
     </div>
     <figure>
+      <!-- Phones only: the plane follows the photo, which sits between the title and the text -->
+      <div class="backdrop" aria-hidden="true">
+        <Branch seam="photo" edge="bottom" />
+        <div class="plane grain"><Branch seam="photo" edge="bottom" /></div>
+      </div>
       <Image src={portrait} alt={hero.imageAlt} widths={[480, 760, 1120, 1500]} sizes="(max-width: 700px) 90vw, 560px" loading="eager" fetchpriority="high" />
     </figure>
   </div>

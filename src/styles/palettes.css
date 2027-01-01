@@ -5,7 +5,7 @@
   --plane:#2a6b69; --on-plane:#fcf7ef; --plane-leaf:#357775; --plane-leaf-2:#3a7c7a;
   --accent:#e3a681; --accent-soft:#f1cfb8; --clay:#8f4c23;
   --soft:#dbe1ce; --soft-2:#cbd4bb; --soft-3:#bcc7aa;
-  --sand-leaf:#efe2d1; --sand-leaf-2:#e9d8c3;
+  --sand-leaf:#efe2d1; --sand-leaf-2:#e9d8c3; --tan-leaf:#ebdcc8; --tan-leaf-2:#e4d1b9;
 }
 [data-palette=b]{ /* B: olivo y lino, from the client's mockup */
   --ground:#fbf6f0; --ground-2:#f1e5da; --paper:#fffdfa;
@@ -13,7 +13,7 @@
   --plane:#53502f; --on-plane:#fbf6f0; --plane-leaf:#5f5c39; --plane-leaf-2:#6b6844;
   --accent:#d3a184; --accent-soft:#e8cbb8; --clay:#86492b;
   --soft:#e2dfca; --soft-2:#d4d1b7; --soft-3:#c6c3a5;
-  --sand-leaf:#efe3d7; --sand-leaf-2:#e7d7c8;
+  --sand-leaf:#efe3d7; --sand-leaf-2:#e7d7c8; --tan-leaf:#e8d9cb; --tan-leaf-2:#dfccba;
 }
 [data-palette=c]{ /* C: bruma, Gigi's dusty blue and green; no dark masses except the footer */
   --ground:#faf8f3; --ground-2:#ece9df; --paper:#fffefb;
@@ -21,5 +21,5 @@
   --plane:#a9bcbd; --on-plane:#1a323b; --plane-leaf:#9bb0b2; --plane-leaf-2:#8da4a7;
   --accent:#dba283; --accent-soft:#efd2c0; --clay:#8a4a2c;
   --soft:#dcdfc6; --soft-2:#cdd2b2; --soft-3:#bec49f;
-  --sand-leaf:#ece9de; --sand-leaf-2:#e1ddcf;
+  --sand-leaf:#ece9de; --sand-leaf-2:#e1ddcf; --tan-leaf:#e1ddcf; --tan-leaf-2:#d7d2c1;
 }

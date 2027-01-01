@@ -1,1 +1,8 @@
-<svg class="branch" viewBox="0 0 400 640" aria-hidden="true"><use href="#branch"></use></svg>
+---
+// A branch crosses the line between two bands: it is drawn once in each, with the same geometry and that band's
+// own leaf colours. `seam` is the lower section; `edge` says which edge of this section the line is.
+interface Props { seam: string; edge: 'top' | 'bottom' }
+const { seam, edge } = Astro.props;
+---
+
+<svg class:list={['branch', `seam-${seam}`, `at-${edge}`]} viewBox="0 0 400 640" aria-hidden="true"><use href="#branch"></use></svg>

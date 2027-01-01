@@ -1,10 +1,12 @@
 ---
+import Branch from './Branch.astro';
 import Button from './Button.astro';
 import { contact, links, site } from '../data/site';
 const { urgent } = contact;
 ---
 
 <section class="band contact grain-soft" id="contacto">
+  <div class="deco" aria-hidden="true"><Branch seam="contact" edge="top" /><Branch seam="end" edge="bottom" /></div>
   <div class="wrap">
     <div>
       <h2>{contact.title}</h2>

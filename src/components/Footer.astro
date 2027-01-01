@@ -1,9 +1,11 @@
 ---
+import Branch from './Branch.astro';
 import Brand from './Brand.astro';
 import { site } from '../data/site';
 ---
 
 <footer class="end">
+  <div class="deco" aria-hidden="true"><Branch seam="end" edge="top" /></div>
   <div class="wrap">
     <Brand />
     <p>Psicóloga colegiada<br />N.º de colegiatura {site.license}</p>

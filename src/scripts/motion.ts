@@ -74,11 +74,12 @@ document.addEventListener('click', (event) => {
   glideTo(target);
 });
 
-/** On phones the floating button waits until the one in the hero leaves the screen (`away` only acts there). */
+/** On phones the floating button waits until the one in the hero has been scrolled past (`past` only acts there). */
 const float = document.querySelector('.float');
 const heroButton = document.querySelector('.hero .btn');
 if (float && heroButton) {
-  new IntersectionObserver(([entry]) => float.classList.toggle('away', entry.isIntersecting)).observe(heroButton);
+  // The margin counts everything below the screen as visible, so only leaving through the top is `past`
+  new IntersectionObserver(([entry]) => float.classList.toggle('past', !entry.isIntersecting), { rootMargin: '0px 0px 100000px 0px' }).observe(heroButton);
 }
 
 if (!calm.matches) revealOnScroll();

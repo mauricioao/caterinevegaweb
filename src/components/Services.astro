@@ -1,8 +1,10 @@
 ---
+import Branch from './Branch.astro';
 import { services } from '../data/site';
 ---
 
 <section class="band help grain-soft" id="motivos">
+  <div class="deco" aria-hidden="true"><Branch seam="help" edge="top" /><Branch seam="about" edge="bottom" /></div>
   <div class="wrap">
     <header><h2>{services.title}</h2><p>{services.text}</p></header>
     {services.items.map((item) => (

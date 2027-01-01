@@ -4,7 +4,7 @@ import { training } from '../data/site';
 ---
 
 <section class="band training grain" id="formacion">
-  <div class="deco" aria-hidden="true"><Branch /></div>
+  <div class="deco" aria-hidden="true"><Branch seam="training" edge="top" /><Branch seam="faq" edge="bottom" /></div>
   <div class="wrap">
     <h2>{training.title}</h2>
     <div class="prose paper">{training.text.map((paragraph) => <p>{paragraph}</p>)}</div>
