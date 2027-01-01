@@ -1,6 +1,7 @@
 ---
 import Sprig from './Sprig.astro';
 import { site } from '../data/site';
+const home = Astro.url.pathname === '/' ? '#inicio' : '/';
 ---
 
-<a class="brand" href="#inicio"><Sprig /><span>{site.name}<small>{site.tagline}</small></span></a>
+<a class="brand" href={home}><Sprig /><span>{site.name}<small>{site.tagline}</small></span></a>

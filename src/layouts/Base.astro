@@ -3,9 +3,18 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import BranchDefs from '../components/BranchDefs.astro';
 import { palette, site } from '../data/site';
+import { schema } from '../data/schema';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** For pages search engines must not list, such as the 404 */
+  noindex?: boolean;
+}
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
 
 // Social previews need absolute URLs, so they are only emitted when the site address is known.
-const url = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const url = !noindex && Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 const image = Astro.site && new URL('/compartir.jpg', Astro.site).href;
 ---
 
@@ -14,15 +23,21 @@ const image = Astro.site && new URL('/compartir.jpg', Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     {url && <link rel="canonical" href={url} />}
     {url && <meta property="og:url" content={url} />}
     {image && <meta property="og:image" content={image} />}
+    {image && <meta property="og:image:width" content="1200" />}
+    {image && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {url && Astro.site && Astro.url.pathname === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema(Astro.site.href)).replaceAll('<', '\\u003c')} />}
     <meta name="theme-color" content="#fcf7ef" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin />

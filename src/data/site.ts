@@ -9,9 +9,9 @@ export const palette: 'a' | 'b' | 'c' = 'a';
 export const site = {
   name: 'Caterine Vega',
   tagline: 'Psicología clínica y psicoterapia',
-  title: 'Caterine Vega | Psicóloga clínica en Lima y online',
+  title: 'Psicóloga en San Borja, Lima y online | Caterine Vega',
   description:
-    'Psicóloga clínica en San Borja, Lima, y online. Psicoterapia para adultos: ansiedad, desregulación emocional, trauma, depresión y pareja.',
+    'Psicóloga clínica en San Borja, Lima, y online. Terapia DBT y ACT para adultos: ansiedad, desregulación emocional, TEPT, depresión y pareja.',
   license: '38986',
   instagram: { label: '@psicocaterine.vega', href: 'https://www.instagram.com/psicocaterine.vega/' },
 };
@@ -31,6 +31,7 @@ export const nav = [
 ];
 
 export const hero = {
+  eyebrow: 'Psicóloga clínica en San Borja, Lima',
   title: 'Comprender nuestra historia no significa que estemos destinados a vivir siempre en ella.',
   text: 'Psicoterapia para adultos. Un espacio para comprender, aceptar y construir cambios hacia una vida más amable y flexible.',
   cta: 'Escríbeme por WhatsApp',
@@ -142,4 +143,10 @@ export const contact = {
     line: { label: 'Línea 113', href: 'tel:113' },
     after: ', opción 5 (salud mental, las 24 horas). Si hay peligro inmediato, acude a la emergencia más cercana.',
   },
+};
+
+export const notFound = {
+  title: 'No encontramos esta página',
+  text: 'Puede que el enlace haya cambiado o esté incompleto.',
+  home: 'Volver al inicio',
 };
