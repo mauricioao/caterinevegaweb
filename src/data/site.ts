@@ -31,12 +31,12 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: 'Psicóloga clínica en San Borja, Lima',
+  eyebrow: 'Psicóloga clínica en San Borja, Lima\u00a0-\u00a0Perú',
   title: 'Comprender nuestra historia no significa que estemos destinados a vivir siempre en ella.',
   text: 'Psicoterapia para adultos. Un espacio para comprender, aceptar y construir cambios hacia una vida más amable y flexible.',
   cta: 'Escríbeme por WhatsApp',
   note: 'Atención virtual y presencial. Escríbeme y te envío mi agenda.',
-  imageAlt: 'Caterine Vega, psicóloga clínica, sentada en un sillón y sonriendo',
+  imageAlt: 'Caterine Vega, psicóloga clínica, con saco claro y sonriendo',
 };
 
 // The client's own wording, from here to `training`: do not simplify the clinical terms.
