@@ -112,7 +112,7 @@ main{position:relative;z-index:1} /* above the footer, so the last sheet crosses
 .hero figure::before{content:"";position:absolute;inset:var(--step) var(--step) calc(var(--step)*-1) calc(var(--step)*-1);background:var(--accent-soft)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
 .hero p{font-size:19px;max-width:33em;margin:22px 0 30px}
-.hero img{position:relative;box-shadow:var(--lift);width:100%;aspect-ratio:1/1.06;object-fit:cover;object-position:50% 2%}
+.hero img{position:relative;box-shadow:var(--lift);width:100%;aspect-ratio:1/1.297;object-fit:cover} /* the whole photo, never cropped */
 .hero .where{font-size:16px;margin:20px 0 0}
 
 /* Desktop: the hero fills the first screen, and title and photo scale with its height */
@@ -122,8 +122,7 @@ main{position:relative;z-index:1} /* above the footer, so the last sheet crosses
   .hero h1{font-size:clamp(34px,min(3.7vw,6.9svh),58px)}
   .hero p{font-size:clamp(18px,2.3svh,21px)}
   .hero .where{font-size:16px}
-  .hero figure{justify-self:end;width:min(100% - 36px,(100svh - 210px)/1.2);min-width:320px;margin-right:36px}
-  .hero img{aspect-ratio:1/1.2}
+  .hero figure{justify-self:end;width:min(100% - 36px,(100svh - 210px)/1.297);min-width:320px;margin-right:36px}
 }
 
 /* After the desktop rules above, which also match a plain `.hero p` */
@@ -246,7 +245,7 @@ main{position:relative;z-index:1} /* above the footer, so the last sheet crosses
   /* Title, photo, text */
   .hero .words{display:contents}.hero .wrap{gap:0}.hero .words>:nth-child(n+3){order:1}
   .card:nth-of-type(even){transform:none}
-  .hero{padding-top:24px;padding-bottom:40px}.hero>.plane{display:none}.hero img{aspect-ratio:1/.86}.hero p{margin:14px 0 18px}.hero .where{margin:16px 0 0;padding-right:80px}
+  .hero{padding-top:24px;padding-bottom:40px}.hero>.plane{display:none}.hero p{margin:14px 0 18px}.hero .where{margin:16px 0 0;padding-right:80px}
   .hero figure{margin:48px 40px 42px 0;isolation:isolate}
   .backdrop{display:block;position:absolute;z-index:-1;top:-24px;bottom:-6px;right:calc(-40px - var(--gutter));width:62vw}
   .backdrop .plane{inset:0;width:auto;height:auto}.backdrop .plane .at-bottom{--line:100%}
